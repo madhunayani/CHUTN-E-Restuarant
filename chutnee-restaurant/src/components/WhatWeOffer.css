@@ -1,0 +1,227 @@
+/* ===== WHAT WE OFFER SECTION ===== */
+.what-we-offer {
+  background-color: var(--cream-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== SECTION HEADER ===== */
+.section-header {
+  margin-bottom: 4rem;
+}
+
+.section-title {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+}
+
+.section-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-light);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===== OFFERINGS GRID ===== */
+.offerings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+/* ===== OFFERING CARD ===== */
+.offering-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.offering-card-inner {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.offering-image {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.offering-image img {
+  width: 85%;
+  height: 85%;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: transform var(--transition-normal);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.offering-icon {
+  position: absolute;
+  font-size: 6rem;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.offering-card:hover .offering-card-inner {
+  transform: scale(1.05) translateZ(0);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+}
+
+.offering-card:hover .offering-image img {
+  transform: scale(1.1) translateZ(0);
+}
+
+/* ===== OFFERING TITLE ===== */
+.offering-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-align: center;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color var(--transition-fast);
+}
+
+.offering-card:hover .offering-title {
+  color: var(--teal-primary);
+}
+
+/* ===== DECORATIVE BLOBS ===== */
+.decorative-blob {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  opacity: 0.05;
+  pointer-events: none;
+  animation: blobAnimation 15s ease-in-out infinite;
+  z-index: 0;
+}
+
+.blob-left {
+  background: var(--teal-primary);
+  top: 10%;
+  left: -150px;
+  animation-delay: 0s;
+}
+
+.blob-right {
+  background: var(--pink-cta);
+  bottom: 10%;
+  right: -150px;
+  animation-delay: 7s;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .offerings-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .section-title {
+    font-size: 2.8rem;
+  }
+
+  .section-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .offering-title {
+    font-size: 1.25rem;
+  }
+
+  .offering-icon {
+    font-size: 5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-header {
+    margin-bottom: 3rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+  }
+
+  .offerings-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .offering-card-inner {
+    padding: 1.5rem;
+  }
+
+  .offering-title {
+    font-size: 1rem;
+  }
+
+  .offering-icon {
+    font-size: 4rem;
+  }
+
+  .decorative-blob {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .offerings-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .offering-card {
+    max-width: 350px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .offering-title {
+    font-size: 1.25rem;
+  }
+
+  .offering-icon {
+    font-size: 5rem;
+  }
+}
+
+/* ===== PERFORMANCE OPTIMIZATION ===== */
+.offering-card-inner,
+.offering-image img,
+.decorative-blob {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+}

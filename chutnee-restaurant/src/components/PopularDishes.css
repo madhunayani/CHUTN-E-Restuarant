@@ -1,0 +1,293 @@
+/* ===== POPULAR DISHES SECTION ===== */
+.popular-dishes {
+  background-color: var(--cream-bg);
+  overflow: hidden;
+}
+
+.container-full {
+  max-width: 100%;
+  padding: 0;
+}
+
+.popular-dishes .section-header {
+  padding: 0 var(--spacing-lg);
+  margin-bottom: 4rem;
+}
+
+/* ===== CAROUSEL WRAPPER ===== */
+.dishes-carousel-wrapper {
+  position: relative;
+  padding: 0 80px;
+}
+
+/* ===== SCROLL CONTAINER ===== */
+.dishes-scroll-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2rem 0;
+}
+
+.dishes-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== DISHES TRACK ===== */
+.dishes-track {
+  display: flex;
+  gap: 2rem;
+  padding: 0 var(--spacing-lg);
+}
+
+/* ===== DISH CARD ===== */
+.dish-card {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.dish-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, var(--teal-primary), var(--pink-cta));
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.dish-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+  transform: translateZ(0);
+}
+
+/* ===== DISH OVERLAY ===== */
+.dish-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(29, 191, 176, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.dish-card:hover .dish-overlay {
+  opacity: 1;
+}
+
+.dish-card:hover .dish-image {
+  transform: scale(1.1) translateZ(0);
+}
+
+.quick-view-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transform: scale(0.8) translateZ(0);
+}
+
+.dish-overlay:hover .quick-view-btn {
+  transform: scale(1) translateZ(0);
+}
+
+.quick-view-btn:hover {
+  background: var(--pink-cta);
+  transform: scale(1.1) translateZ(0);
+}
+
+/* ===== DISH INFO ===== */
+.dish-info {
+  text-align: center;
+}
+
+.dish-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+  transition: color var(--transition-fast);
+}
+
+.dish-card:hover .dish-name {
+  color: var(--teal-primary);
+}
+
+.dish-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--pink-cta);
+}
+
+/* ===== SCROLL ARROWS ===== */
+.scroll-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) translateZ(0);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--teal-primary);
+  color: var(--teal-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+  backface-visibility: hidden;
+}
+
+.scroll-arrow:hover {
+  background: var(--teal-primary);
+  color: white;
+  transform: translateY(-50%) scale(1.1) translateZ(0);
+}
+
+.scroll-arrow-left {
+  left: 10px;
+}
+
+.scroll-arrow-right {
+  right: 10px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .dishes-carousel-wrapper {
+    padding: 0 60px;
+  }
+
+  .dish-card {
+    flex: 0 0 280px;
+  }
+
+  .dish-image-wrapper {
+    height: 280px;
+  }
+
+  .dish-name {
+    font-size: 1.25rem;
+  }
+
+  .dish-price {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .popular-dishes .section-header {
+    padding: 0 var(--spacing-sm);
+    margin-bottom: 3rem;
+  }
+
+  .dishes-carousel-wrapper {
+    padding: 0;
+  }
+
+  .dishes-track {
+    padding: 0 var(--spacing-sm);
+    gap: 1.5rem;
+  }
+
+  .dish-card {
+    flex: 0 0 250px;
+  }
+
+  .dish-image-wrapper {
+    height: 250px;
+  }
+
+  .scroll-arrow {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .scroll-arrow svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .scroll-arrow-left {
+    left: 5px;
+  }
+
+  .scroll-arrow-right {
+    right: 5px;
+  }
+
+  /* Show overlay by default on mobile */
+  .dish-overlay {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .dish-card {
+    flex: 0 0 220px;
+  }
+
+  .dish-image-wrapper {
+    height: 220px;
+  }
+
+  .dish-name {
+    font-size: 1.1rem;
+  }
+
+  .dish-price {
+    font-size: 1rem;
+  }
+
+  .scroll-arrow {
+    width: 45px;
+    height: 45px;
+  }
+
+  .scroll-arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ===== PERFORMANCE OPTIMIZATION ===== */
+.dish-image-wrapper,
+.dish-image,
+.scroll-arrow,
+.quick-view-btn {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.dish-card {
+  will-change: transform, opacity;
+}
